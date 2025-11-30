@@ -1,0 +1,7 @@
+body { font-family: Arial, sans-serif; margin: 20px; }
+.container { max-width: 900px; margin: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+table, th, td { border: 1px solid #ccc; padding: 6px; }
+.flashes li { list-style: none; padding: 6px; margin-bottom: 6px; }
+.flashes .success { background: #d4edda; color: #155724; }
+.flashes .danger { background: #f8d7da; color: #721c24; }

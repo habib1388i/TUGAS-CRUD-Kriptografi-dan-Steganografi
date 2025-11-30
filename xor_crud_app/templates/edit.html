@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Edit Note</title></head>
+<body>
+  <div class="container">
+    <h1>Edit Note #{{ note.id }}</h1>
+
+    {% if decrypted %}
+      <form method="post">
+        <input type="hidden" name="password" value="{{ password }}">
+        <label>Title<br><input name="title_plain" value="{{ decrypted.title }}" required></label><br><br>
+        <label>Content<br><textarea name="content_plain" rows="6" cols="60">{{ decrypted.content }}</textarea></label><br><br>
+        <button type="submit" name="save">Save (re-encrypt with same password)</button>
+      </form>
+    {% else %}
+      <p>To edit this note, provide the encryption password to decrypt first.</p>
+      <form method="post">
+        <label>Password to decrypt:<br><input name="password" type="password" required></label>
+        <button type="submit">Decrypt for edit</button>
+      </form>
+    {% endif %}
+
+    <p><a href="{{ url_for('index') }}">Back</a></p>
+  </div>
+</body>
+</html>
